@@ -8,6 +8,16 @@
 # Commands may need to know the format version.
 set(CMAKE_IMPORT_FILE_VERSION 1)
 
+# Import target "pxr_python" for configuration "Release"
+set_property(TARGET pxr_python APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(pxr_python PROPERTIES
+  IMPORTED_LOCATION_RELEASE "${_LIB_PREFIX}/libpxr_python.dylib"
+  IMPORTED_SONAME_RELEASE "libpxr_python.dylib"
+  )
+
+list(APPEND _IMPORT_CHECK_TARGETS pxr_python )
+list(APPEND _IMPORT_CHECK_FILES_FOR_pxr_python "${_LIB_PREFIX}/libpxr_python.dylib" )
+
 # Import target "arch" for configuration "Release"
 set_property(TARGET arch APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(arch PROPERTIES

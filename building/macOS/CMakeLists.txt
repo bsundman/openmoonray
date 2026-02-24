@@ -31,6 +31,7 @@ ExternalProject_Add(Blosc
     GIT_TAG 616f4b7 # 1.21.6 # macOS 26 Tahoe
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -42,7 +43,7 @@ ExternalProject_Add(Boost
     URL https://sourceforge.net/projects/boost/files/boost/1.78.0/boost_1_78_0.tar.gz
     UPDATE_COMMAND ./bootstrap.sh --prefix=${InstallRoot}  --with-toolset=clang linkflags="-arch ${BOOST_ARCH}"
     CONFIGURE_COMMAND ""
-    PATCH_COMMAND patch -p3 -N < ${THIS_DIR}/Boost.patch 
+    PATCH_COMMAND patch -p3 -N < ${THIS_DIR}/Boost.patch || true
     BUILD_COMMAND ./b2 install ${JOBS_ARG} --user-config=${THIS_DIR}/user-config.jam  --with_python variant=release link=shared threading=multi define=BOOST_UNORDERED_HAVE_PIECEWISE_CONSTRUCT=0
     BUILD_IN_SOURCE 1
     INSTALL_COMMAND ""
@@ -55,6 +56,7 @@ ExternalProject_Add(JsonCpp
     GIT_TAG 5defb4ed1a4293b8e2bf641e16b156fb9de498cc # 1.9.5
     INSTALL_DIR ${InstallRoot}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -90,6 +92,7 @@ ExternalProject_Add(OpenSubdiv
     GIT_TAG 8ffa2b6566be10209529d7a0d1db02a0796b160c # v3_5_0
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -107,6 +110,7 @@ ExternalProject_Add(OpenEXR
     PATCH_COMMAND patch IlmBase/Half/CMakeLists.txt ${THIS_DIR}/../Imath_include_paths.patch
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -134,6 +138,7 @@ ExternalProject_Add(OpenVDB
     PATCH_COMMAND patch -p1 -N < ${THIS_DIR}/OpenVDB.patch || true
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -195,6 +200,7 @@ ExternalProject_Add(embree
     BUILD_IN_SOURCE 1
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -217,6 +223,7 @@ ExternalProject_Add(OpenColorIO
     GIT_TAG 056b7b0cb0d087961e9dba75104820e44faf52a1 # v2.0.2
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -238,6 +245,7 @@ ExternalProject_Add(TIFF
     URL https://gitlab.com/libtiff/libtiff/-/archive/v4.0.7/libtiff-v4.0.7.tar.gz
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -252,6 +260,7 @@ ExternalProject_Add(JPEGTurbo
     GIT_TAG bb3d325624526c91646bb9af9578d7198c082d51 # 2.0.1
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -266,6 +275,7 @@ ExternalProject_Add(pybind11
     GIT_TAG a2e59f0e7065404b44dfe92a28aca47ba1378dc4 # v2.13.6
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_INSTALL_PREFIX:PATH=${InstallRoot}
         -DPYBIND11_TEST=NO
     DEPENDS ${CHAIN}
@@ -277,6 +287,7 @@ ExternalProject_Add(OpenImageIO
     GIT_TAG 331a323468928c8017ad048b26d47c4e57a724a7 # 2.3.20.0
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -392,6 +403,7 @@ ExternalProject_Add(FreeType
     URL https://download.savannah.gnu.org/releases/freetype/freetype-2.13.2.tar.gz
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
@@ -408,6 +420,7 @@ ExternalProject_Add(GLFW
     GIT_TAG 3.4
     BUILD_COMMAND make ${JOBS_ARG}
     CMAKE_ARGS
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5
         -DCMAKE_PREFIX_PATH:PATH=${InstallRoot}
         -DCMAKE_IGNORE_PATH:PATH=/opt/homebrew
         -DCMAKE_IGNORE_PREFIX_PATH:PATH=/opt/homebrew
